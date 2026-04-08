@@ -1,0 +1,17 @@
+[Unit]
+Description=Harvey AI Agent
+After=harvey-bridge.service
+
+[Service]
+Type=simple
+User=gemini
+WorkingDirectory=/home/gemini/harvey-ai-assistant
+ExecStart=/home/gemini/harvey-ai-assistant/venv/bin/python3 agent.py
+Restart=on-failure
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+EnvironmentFile=/home/gemini/harvey-ai-assistant/harvey.env
+
+[Install]
+WantedBy=multi-user.target
